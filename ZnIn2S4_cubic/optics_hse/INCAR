@@ -1,0 +1,52 @@
+SYSTEM = ZnIn2S4 HSE06 optical restart
+
+ISTART = 1
+ICHARG = 0
+ISPIN = 1
+NBANDS = 192
+
+# Retain the supplied cutoff; use reciprocal-space projectors for optics.
+ENCUT = 360
+PREC = Accurate
+LREAL = .FALSE.
+LASPH = .TRUE.
+ADDGRID = .TRUE.
+LMAXMIX = 4
+ISYM = 3
+
+# HSE06, matching the completed calculation.
+GGA = PE
+LHFCALC = .TRUE.
+AEXX = 0.25
+HFSCREEN = 0.2
+ALGO = Normal
+LFOCKACE = .TRUE.
+PRECFOCK = Normal
+HFRCUT = 0.0
+NKREDX = 1
+NKREDY = 1
+NKREDZ = 1
+
+# Refine the restarted orbitals before evaluating the optical response.
+EDIFF = 1E-7
+NELM = 200
+NELMIN = 8
+ISMEAR = 0
+SIGMA = 0.005
+
+# Frequency-dependent independent-particle HSE06 dielectric tensor.
+LOPTICS = .TRUE.
+CSHIFT = 0.05
+NEDOS = 6001
+OMEGAMAX = 30
+
+# Fixed structure and saved results.
+IBRION = -1
+NSW = 0
+LWAVE = .TRUE.
+LCHARG = .TRUE.
+LORBIT = 11
+
+# CPU MPI settings from the actual supplied OUTCAR.
+NCORE = 2
+KPAR = 4
